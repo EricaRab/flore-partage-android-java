@@ -1,0 +1,60 @@
+﻿@startuml
+!pragma layout smetana
+skinparam componentStyle uml2
+skinparam shadowing false
+title Flore Partage - diagramme de composants
+
+package "Application Android" {
+  component "Activities\nJava / XML" as UI
+  component "ViewModels\nLiveData" as VM
+  component "ServeurApi\nHTTP / JSON" as API
+  component "BaseObservations\nSQLite" as DB
+  component "Fichiers photos et audio" as FILES
+  component "FileProvider\n(photos temporaires)" as FP
+  component "NotificationsFlore" as NOTIF
+  component "FloreMessagingService" as FCMSVC
+}
+
+package "Serveur Spring Boot" {
+  component "Contrôleurs REST" as CTRL
+  component "Services métier\n(observations, groupes,\nnotifications, similarité)" as SVC
+  component "Dépôts Spring Data JPA" as REPO
+  component "PostgreSQL" as PG <<database>>
+  component "Photos et audios" as STORE
+  component "EmpreinteImage\ndHash + grille de couleurs" as EMP
+  component "Clients externes" as CLIENT
+  component "PushService\nFirebase Admin" as PUSH
+}
+
+package "Services externes" {
+  component "Pl@ntNet" as PN
+  component "GBIF" as GBIF
+  component "OSRM" as OSRM
+  component "OpenStreetMap" as OSM
+  component "Firebase Cloud Messaging" as FCM
+  component "Appareil photo\n(Intent)" as CAM
+}
+
+UI ..> VM : délègue
+VM ..> API : appels HTTP
+VM ..> DB : lectures et écritures
+UI ..> FILES : galerie, enregistrement
+UI ..> FP : photo appareil photo
+FP ..> FILES : fichier temporaire
+UI ..> CAM : ACTION_IMAGE_CAPTURE
+UI ..> NOTIF : affiche
+API ..> CTRL : HTTP / JSON
+CTRL ..> SVC : appelle
+SVC ..> REPO : persiste
+REPO ..> PG : JDBC
+SVC ..> STORE : écrit les médias
+SVC ..> EMP : empreinte visuelle
+SVC ..> CLIENT : enrichissement
+CLIENT ..> PN
+CLIENT ..> GBIF
+CLIENT ..> OSRM
+UI ..> OSM : tuiles osmdroid
+FCMSVC ..> FCM : jeton
+PUSH ..> FCM : notification
+DB ..> API : publication explicite
+@enduml

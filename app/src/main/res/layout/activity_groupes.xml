@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        layout="@layout/barre_haut_onglet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="24dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="20dp"
+        android:orientation="vertical">
+    <TextView
+        style="@style/Surtitre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/accueil_groupes_surtitre" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        app:fontFamily="@font/press_start_2p"
+        android:text="@string/groupes"
+        android:textColor="@color/texte_principal"
+        android:textSize="14sp" />
+
+    <TextView
+        style="@style/LibelleSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/nom_groupe" />
+
+    <EditText
+        android:id="@+id/champNomGroupe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:hint="@string/exemple_nom_groupe"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLength="80"
+        android:singleLine="true"
+        android:textColor="@color/texte_principal"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/boutonCreerGroupe"
+        style="@style/BoutonPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/creer_groupe" />
+
+    <TextView
+        android:id="@+id/messageGroupes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/texte_principal"
+        android:textSize="15sp" />
+
+    <ListView
+        android:id="@+id/listeGroupes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:divider="@color/bordure"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/boutonRetourGroupes"
+            android:visibility="gone"
+        style="@style/BoutonTonal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/retour" />
+    </LinearLayout>
+
+    <include
+        layout="@layout/barre_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

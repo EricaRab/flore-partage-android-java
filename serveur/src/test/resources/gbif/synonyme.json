@@ -1,0 +1,78 @@
+{
+  "usage": {
+    "key": "3232170",
+    "name": "Chone Dulac",
+    "canonicalName": "Chone",
+    "authorship": "Dulac",
+    "rank": "GENUS",
+    "code": "BOTANICAL",
+    "status": "SYNONYM",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Chone</i> Dulac"
+  },
+  "acceptedUsage": {
+    "key": "3142374",
+    "name": "Eupatorium L.",
+    "canonicalName": "Eupatorium",
+    "authorship": "L.",
+    "rank": "GENUS",
+    "code": "BOTANICAL",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Eupatorium</i> L."
+  },
+  "classification": [
+    {
+      "key": "6",
+      "name": "Plantae",
+      "rank": "KINGDOM"
+    },
+    {
+      "key": "7707728",
+      "name": "Tracheophyta",
+      "rank": "PHYLUM"
+    },
+    {
+      "key": "220",
+      "name": "Magnoliopsida",
+      "rank": "CLASS"
+    },
+    {
+      "key": "414",
+      "name": "Asterales",
+      "rank": "ORDER"
+    },
+    {
+      "key": "3065",
+      "name": "Asteraceae",
+      "rank": "FAMILY"
+    },
+    {
+      "key": "3142374",
+      "name": "Eupatorium",
+      "rank": "GENUS"
+    }
+  ],
+  "diagnostics": {
+    "matchType": "VARIANT",
+    "confidence": 84,
+    "timeTaken": 8,
+    "timings": {
+      "nameNRank": 0,
+      "sciNameMatch": 9,
+      "nameParse": 0,
+      "luceneMatch": 9
+    }
+  },
+  "additionalStatus": [
+    {
+      "clbDatasetKey": "53131",
+      "datasetAlias": "IUCN",
+      "datasetKey": "19491596-35ae-4a91-9a98-85cf505f1bd3",
+      "status": "NOT_EVALUATED",
+      "statusCode": "NE"
+    }
+  ],
+  "synonym": true,
+  "left": 2286430,
+  "right": 2286658
+}

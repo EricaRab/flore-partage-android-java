@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+title Publication d'une observation
+
+actor Utilisateur as U
+participant ":PublicationActivity" as A
+participant ":FileProvider" as FPR
+participant ":EnregistrementViewModel" as EVM
+participant ":FichiersPhotos" as FP
+participant ":FichiersAudio" as FA
+participant ":BaseObservations" as DB
+participant ":PublicationServeurViewModel" as PVM
+participant ":ServeurApi" as API
+participant ":ObservationsControleur" as C
+participant ":ObservationsService" as S
+participant ":PhotosServeur" as PS
+participant ":NotificationsService" as NS
+participant ":ObservationsRepository" as REPO
+participant ":PostgreSQL" as PG
+
+U -> A : choisir une photo (galerie ou appareil photo), saisir les informations
+opt photo prise avec l'appareil photo
+  A -> FPR : ACTION_IMAGE_CAPTURE + URI temporaire
+  FPR --> A : cliché dans le cache privé
+end
+A -> EVM : enregistrer(photo, informations)
+EVM -> FP : copier et compresser la photo
+EVM -> DB : ajouter(observation locale)
+DB --> EVM : identifiant local
+EVM --> A : LiveData<Long> (id créé)
+opt compte connecté
+  EVM -> API : PUT /api/observations/{uuid} (multipart, brouillon=true)
+  API --> EVM : brouillon créé
+end
+U -> A : Publier (public ou groupe)
+A -> PVM : publier(id local, groupe éventuel)
+PVM -> DB : obtenirIdentifiantPublication(id, serveur, compte)
+DB --> PVM : UUID stable
+PVM -> FP : préparerPourEnvoi()
+PVM -> FA : lirePourEnvoi()
+PVM -> API : PUT /api/observations/{uuid} (multipart)
+API -> C : requête HTTP
+C -> S : publier(autorisation, uuid, données, photo, audio, groupe)
+S -> S : valider les données, l'auteur et l'appartenance au groupe
+S -> PS : préparer et enregistrer la photo
+S -> REPO : save(observation)
+REPO -> PG : INSERT / UPDATE
+PG --> REPO : ligne écrite
+REPO --> S : entité persistée
+S -> NS : annoncerPublication(observation)
+NS --> S : notifications des abonnés ou des membres du groupe
+S --> C : ObservationPublique
+C --> API : 201/200 JSON
+API --> PVM : ObservationPublique
+PVM -> DB : marquerBrouillon(false)
+PVM --> A : état de publication
+A --> U : confirmation ou message d'erreur
+@enduml

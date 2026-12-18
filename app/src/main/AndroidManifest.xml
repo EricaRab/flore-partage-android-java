@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:name=".FloreApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/regles_sauvegarde"
+        android:networkSecurityConfig="@xml/securite_reseau"
+        android:icon="@drawable/ic_launcher_flore"
+        android:label="@string/nom_application"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FlorePartage">
+        <activity
+            android:name=".AccueilActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".PublicationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ListeObservationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetailObservationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ParametresServeurActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CompteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FilPublicActivity" android:exported="false" />
+        <activity android:name=".CarteActivity" android:exported="false" />
+        <activity android:name=".ItineraireActivity" android:exported="false" />
+        <activity android:name=".NotificationsActivity" android:exported="false" />
+        <activity android:name=".GroupesActivity" android:exported="false" />
+        <activity android:name=".GroupeFilActivity" android:exported="false" />
+        <activity android:name=".SimilairesActivity" android:exported="false" />
+        <activity android:name=".DetailPublicActivity" android:exported="false" />
+        <activity android:name=".FiltresActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".BotaniqueActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ReseauActivity" android:exported="false" />
+
+        <service
+            android:name=".FloreMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Partage sécurisé du fichier temporaire avec l'application appareil photo. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fichiers"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/chemins_fichiers" />
+        </provider>
+    </application>
+
+</manifest>
+

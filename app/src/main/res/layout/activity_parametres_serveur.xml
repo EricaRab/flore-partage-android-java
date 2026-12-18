@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ecranServeur"
+    android:focusableInTouchMode="true"
+    android:importantForAutofill="noExcludeDescendants"
+    tools:targetApi="26"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/barre_haut"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="3dp">
+
+        <Button
+            android:id="@+id/boutonRetourServeur"
+            style="@style/BoutonRetour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/retour" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pixel_pousse" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/Surtitre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/serveur_surtitre" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/serveur"
+            android:textColor="@color/texte_principal"
+            android:textSize="14sp"
+            app:fontFamily="@font/press_start_2p" />
+
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:labelFor="@id/champAdresseServeur"
+            android:text="@string/adresse_serveur" />
+
+        <EditText
+            android:id="@+id/champAdresseServeur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/exemple_adresse_serveur"
+            android:inputType="textUri"
+            android:minHeight="48dp"
+            android:singleLine="true"
+            android:textSize="16sp"
+            tools:ignore="LabelFor" />
+
+        <Button
+            android:id="@+id/boutonTesterServeur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/tester_connexion"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:id="@+id/resultatConnexionServeur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/boutonEnregistrerServeur"
+            style="@style/BoutonPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/enregistrer_adresse_serveur" />
+
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

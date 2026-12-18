@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FlorePartage" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/vert_principal</item>
+        <item name="colorPrimaryDark">@color/vert_fonce</item>
+        <item name="colorAccent">@color/vert_principal</item>
+        <item name="colorControlNormal">@color/texte_secondaire</item>
+        <item name="colorControlActivated">@color/vert_principal</item>
+        <item name="android:colorControlHighlight">@color/vert_clair</item>
+        <item name="android:windowBackground">@color/fond_accueil</item>
+        <item name="android:statusBarColor">@color/fond_accueil</item>
+        <item name="android:navigationBarColor">@color/marron</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/texte_principal</item>
+        <item name="android:textColorSecondary">@color/texte_secondaire</item>
+        <item name="android:textColorHint">@color/texte_secondaire</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="buttonStyle">@style/BoutonTonal</item>
+        <item name="editTextStyle">@style/ChampTexte</item>
+    </style>
+</resources>

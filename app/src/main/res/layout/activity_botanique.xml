@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ecranBotanique"
+    android:focusableInTouchMode="true"
+    android:importantForAutofill="noExcludeDescendants"
+    tools:targetApi="26"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/barre_haut"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="3dp">
+
+        <Button
+            android:id="@+id/boutonRetourBotanique"
+            style="@style/BoutonRetour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/retour" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pixel_pousse" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/informations_botaniques"
+            android:textColor="@color/texte_principal"
+            android:textSize="14sp"
+            app:fontFamily="@font/press_start_2p" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/aide_botanique"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:labelFor="@id/champNomBotanique"
+            android:text="@string/nom_scientifique_rechercher" />
+        <EditText
+            android:id="@+id/champNomBotanique"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:minHeight="48dp"
+            android:singleLine="true"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/boutonRechercherBotanique"
+            style="@style/BoutonPrincipal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/rechercher_gbif" />
+        <TextView
+            android:id="@+id/messageBotanique"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/resultatBotanique"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/avertissementBotanique"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte_principal"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/ficheBotanique"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:textColor="@color/texte_principal"
+                android:textIsSelectable="true"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/sourceBotanique"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:textColor="@color/texte_principal"
+                android:textSize="16sp" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/boutonSourceGbif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/voir_fiche_gbif"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/boutonAssocierEspece"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/associer_espece"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/aideAssociationEspece"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/boutonRetirerEspece"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/retirer_espece"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: flore-partage-serveur
+    runtime: docker
+    rootDir: serveur
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      # Renseigner ces valeurs depuis Neon et la console Firebase.
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: FIREBASE_CREDENTIALS
+        sync: false
+      - key: PLANTNET_API_KEY
+        sync: false

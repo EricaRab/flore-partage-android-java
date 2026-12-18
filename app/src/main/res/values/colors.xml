@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette pixel-art : menthe, brun encre, jaune, corail, ciel. -->
+    <color name="vert_principal">#1F7A4D</color>
+    <color name="vert_fonce">#2F5D49</color>
+    <color name="vert_clair">#D4F3E3</color>
+    <color name="fond_accueil">#FFFFFF</color>
+    <color name="texte_principal">#3E2B27</color>
+    <color name="texte_secondaire">#4F6B5D</color>
+    <color name="bordure">#BDEBD3</color>
+    <color name="bordure_forte">#3E2B27</color>
+    <color name="rouge">#C23B57</color>
+    <color name="blanc">#FFFFFF</color>
+
+    <color name="marron">#3E2B27</color>
+    <color name="menthe">#7FD6AC</color>
+    <color name="menthe_ombre">#4FA27C</color>
+    <color name="ciel">#B8ECFF</color>
+    <color name="jaune">#FFC93C</color>
+    <color name="orange">#F5A03A</color>
+    <color name="rose">#E8637A</color>
+    <color name="rose_clair">#FFD3DB</color>
+    <color name="desactive_fond">#E4EFE9</color>
+    <color name="desactive_texte">#4F6B5D</color>
+
+    <!-- Palette moderne des écrans Fil public et Observation. -->
+    <color name="foret_50">#EDF6F0</color>
+    <color name="foret_100">#D6EBE0</color>
+    <color name="foret_200">#B0D7C3</color>
+    <color name="foret_500">#22A06B</color>
+    <color name="foret_600">#168049</color>
+    <color name="foret_700">#11663A</color>
+    <color name="foret_900">#0B3D23</color>
+
+    <color name="ardoise_900">#0F172A</color>
+    <color name="ardoise_700">#334155</color>
+    <color name="ardoise_600">#475569</color>
+    <color name="ardoise_500">#64748B</color>
+    <color name="ardoise_400">#94A3B8</color>
+    <color name="ardoise_200">#E2E8F0</color>
+    <color name="ardoise_100">#F1F5F9</color>
+    <color name="ardoise_50">#F8FAFC</color>
+
+    <color name="surface_fil">#F7FAF8</color>
+    <color name="bordure_douce">#E6EFEA</color>
+    <color name="bordure_carte">#EDF2EF</color>
+    <color name="badge_photo">#73000000</color>
+    <color name="coeurbat_rose">#E8637A</color>
+</resources>

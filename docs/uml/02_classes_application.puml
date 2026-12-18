@@ -1,0 +1,221 @@
+﻿@startuml
+!pragma layout smetana
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 35
+hide empty members
+title Application Android — diagramme de classes
+
+package "Présentation" {
+  class AccueilActivity
+  class PublicationActivity
+  class DetailObservationActivity
+  class DetailPublicActivity
+  class FilPublicActivity
+  class ListeObservationsActivity
+  class SimilairesActivity
+  class GroupesActivity
+  class GroupeFilActivity
+  class NotificationsActivity
+  class ReseauActivity
+  class CompteActivity
+  class BarreNavigation
+}
+
+package "ViewModels" {
+  class EnregistrementViewModel {
+    + enregistrer(contexte : Context, photo : Uri, informations : InformationsObservation)
+    + getResultat() : LiveData<Long>
+  }
+  class PublicationServeurViewModel {
+    + publier(contexte : Context, idLocal : long)
+    + publier(contexte : Context, idLocal : long, groupeId : String)
+  }
+  class FilPublicViewModel {
+    + initialiser(contexte : Context, criteres : CriteresRecherche)
+    + actualiser(contexte : Context)
+    + suite(contexte : Context)
+  }
+  class CompteViewModel
+  class BotaniqueViewModel
+}
+
+package "Données locales" {
+  class BaseObservations {
+    + lireEspece(observation : long) : EspeceDeclaree
+    + enregistrerEspece(observation : long, espece : EspeceDeclaree)
+    + aPublication(observation : long) : boolean
+    + marquerBrouillon(observation : long, serveur : String, compte : String, brouillon : boolean)
+  }
+  class Observation {
+    - id : long
+    - nomPhoto : String
+    - enregistreeLe : long
+    + getId() : long
+    + getInformations() : InformationsObservation
+  }
+  class InformationsObservation {
+    - nomPlante : String
+    - lieu : String
+    - description : String
+    - dateDebut : String
+    - dateFin : String
+    - latitude : Double
+    - longitude : Double
+    - lieuApproximatif : Boolean
+    - indicationsAcces : String
+  }
+  class EspeceDeclaree {
+    + identifiant : String
+    + nomScientifique : String
+    + genre : String
+    + famille : String
+  }
+}
+
+package "Réseau et modèle public" {
+  class ServeurApi {
+    - adresse : String
+    + testerConnexion()
+    + connecter(courriel : String, motDePasse : String) : SessionUtilisateur
+    + listerObservations(page : int, graine : long) : JSONObject
+    + suivre(id : String, session : SessionUtilisateur) : ProfilPublic
+    + listerGroupes(session : SessionUtilisateur) : List<GroupePublic>
+    + creerGroupe(nom : String, session : SessionUtilisateur) : GroupePublic
+    + rejoindreGroupe(id : String, session : SessionUtilisateur) : GroupePublic
+    + lireSimilaires(id : String, session : SessionUtilisateur) : JSONArray
+  }
+  class SessionUtilisateur {
+    - id : String
+    - pseudo : String
+    - courriel : String
+    - jeton : String
+    - serveur : String
+    - expireLe : long
+  }
+  class CriteresRecherche {
+    + lieu : String
+    + auteur : String
+    + dateDebut : String
+    + dateFin : String
+    + espece : String
+    + genre : String
+    + latitude : Double
+    + longitude : Double
+    + rayonKm : Double
+    + estVide() : boolean
+  }
+  class ObservationPublique {
+    - id : String
+    - auteurId : String
+    - auteurPseudo : String
+    - visibilite : String
+    - publieeLe : long
+    - audio : boolean
+    - espece : EspeceDeclaree
+    + estBrouillon() : boolean
+  }
+  class GroupePublic {
+    - id : String
+    - nom : String
+    - proprietairePseudo : String
+    - nombreMembres : long
+    - membre : boolean
+    + depuisJson(objet : JSONObject) : GroupePublic
+  }
+  class SimilairePublic {
+    - observation : ObservationPublique
+    - raison : String
+    + depuisJson(objet : JSONObject) : SimilairePublic
+  }
+  class CommentairePublic {
+    - id : String
+    - auteurPseudo : String
+    - texte : String
+    - creeLe : long
+  }
+  class ProfilPublic {
+    - id : String
+    - pseudo : String
+    - abonnes : long
+    - abonnements : long
+    - observations : long
+    - suivi : boolean
+    - moi : boolean
+  }
+  class NotificationPublique {
+    - id : String
+    - type : String
+    - acteurPseudo : String
+    - observationNom : String
+    - creeLe : long
+    - lue : boolean
+  }
+}
+
+package "Fichiers" {
+  class FichiersPhotos
+  class FichiersAudio
+}
+
+package "Notifications push" {
+  class FloreApplication
+  class FloreMessagingService
+  class EnregistrementPush
+  class NotificationsFlore
+}
+
+PublicationActivity "1" --> "1" EnregistrementViewModel
+PublicationActivity "1" --> "1" PublicationServeurViewModel
+FilPublicActivity "1" --> "1" FilPublicViewModel
+GroupesActivity "1" --> "0..*" GroupePublic
+SimilairesActivity "1" --> "0..*" SimilairePublic
+
+PublicationActivity ..> ServeurApi
+PublicationActivity ..> FichiersPhotos
+DetailObservationActivity ..> ServeurApi
+DetailObservationActivity ..> BaseObservations
+DetailObservationActivity ..> FichiersPhotos
+DetailPublicActivity ..> ServeurApi
+DetailPublicActivity ..> BaseObservations
+ListeObservationsActivity ..> ServeurApi
+ListeObservationsActivity ..> BaseObservations
+GroupesActivity ..> ServeurApi
+GroupeFilActivity ..> ServeurApi
+SimilairesActivity ..> ServeurApi
+NotificationsActivity ..> ServeurApi
+ReseauActivity ..> ServeurApi
+
+Observation "1" *-- "1" InformationsObservation
+ObservationPublique "1" *-- "1" InformationsObservation
+ObservationPublique "0..1" --> "1" EspeceDeclaree
+SimilairePublic "1" --> "1" ObservationPublique
+
+EnregistrementViewModel ..> BaseObservations
+EnregistrementViewModel ..> FichiersPhotos
+PublicationServeurViewModel ..> BaseObservations
+PublicationServeurViewModel ..> ServeurApi
+PublicationServeurViewModel ..> FichiersPhotos
+PublicationServeurViewModel ..> FichiersAudio
+FilPublicViewModel ..> ServeurApi
+FilPublicViewModel ..> CriteresRecherche
+BaseObservations ..> Observation
+BaseObservations ..> EspeceDeclaree
+ServeurApi ..> SessionUtilisateur
+ServeurApi ..> ObservationPublique
+ServeurApi ..> GroupePublic
+ServeurApi ..> SimilairePublic
+ServeurApi ..> CommentairePublic
+ServeurApi ..> ProfilPublic
+ServeurApi ..> NotificationPublique
+AccueilActivity ..> BarreNavigation
+FilPublicActivity ..> BarreNavigation
+ListeObservationsActivity ..> BarreNavigation
+FloreApplication ..> NotificationsFlore
+FloreMessagingService ..> NotificationsFlore
+FloreMessagingService ..> EnregistrementPush
+EnregistrementPush ..> ServeurApi
+@enduml

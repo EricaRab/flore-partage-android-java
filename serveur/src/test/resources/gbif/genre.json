@@ -1,0 +1,68 @@
+{
+  "usage": {
+    "key": "2877951",
+    "name": "Quercus L.",
+    "canonicalName": "Quercus",
+    "authorship": "L.",
+    "rank": "GENUS",
+    "code": "BOTANICAL",
+    "status": "ACCEPTED",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Quercus</i> L."
+  },
+  "classification": [
+    {
+      "key": "6",
+      "name": "Plantae",
+      "rank": "KINGDOM"
+    },
+    {
+      "key": "7707728",
+      "name": "Tracheophyta",
+      "rank": "PHYLUM"
+    },
+    {
+      "key": "220",
+      "name": "Magnoliopsida",
+      "rank": "CLASS"
+    },
+    {
+      "key": "1354",
+      "name": "Fagales",
+      "rank": "ORDER"
+    },
+    {
+      "key": "4689",
+      "name": "Fagaceae",
+      "rank": "FAMILY"
+    },
+    {
+      "key": "2877951",
+      "name": "Quercus",
+      "rank": "GENUS"
+    }
+  ],
+  "diagnostics": {
+    "matchType": "EXACT",
+    "confidence": 96,
+    "timeTaken": 12,
+    "timings": {
+      "nameNRank": 0,
+      "sciNameMatch": 12,
+      "nameParse": 1,
+      "luceneMatch": 11
+    }
+  },
+  "additionalStatus": [
+    {
+      "clbDatasetKey": "53131",
+      "datasetAlias": "IUCN",
+      "datasetKey": "19491596-35ae-4a91-9a98-85cf505f1bd3",
+      "status": "NOT_EVALUATED",
+      "statusCode": "NE"
+    }
+  ],
+  "synonym": false,
+  "left": 2435807,
+  "right": 2437045
+}

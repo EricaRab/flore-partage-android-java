@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ecranFiltres"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:focusableInTouchMode="true"
+    android:importantForAutofill="noExcludeDescendants"
+    tools:targetApi="26">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            style="@style/Surtitre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/filtres_surtitre" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/filtres"
+            android:textColor="@color/texte_principal"
+            android:textSize="14sp"
+            app:fontFamily="@font/press_start_2p" />
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:labelFor="@id/champLieuRecherche"
+            android:text="@string/lieu_recherche" />
+        <EditText
+            android:id="@+id/champLieuRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLength="200"
+            android:minHeight="48dp"
+            android:singleLine="true"
+            android:textSize="16sp" />
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/choixAuteur"
+            android:text="@string/auteur_recherche" />
+        <Spinner
+            android:id="@+id/choixAuteur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/choixEspece"
+            android:text="@string/espece_recherche" />
+        <Spinner
+            android:id="@+id/choixEspece"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+        <TextView
+        style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/choixGenre"
+            android:text="@string/genre_recherche" />
+        <Spinner
+            android:id="@+id/choixGenre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/aide_filtre_botanique"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <CheckBox
+            android:id="@+id/caseDatesRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:text="@string/activer_dates_recherche"
+            android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/champsDatesRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/aide_dates_recherche"
+                android:textColor="@color/texte_principal"
+                android:textSize="16sp" />
+            <Button
+                android:id="@+id/boutonDebutRecherche"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_debut"
+                android:textAllCaps="false" />
+            <Button
+                android:id="@+id/boutonFinRecherche"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_fin"
+                android:textAllCaps="false" />
+        </LinearLayout>
+        <CheckBox
+            android:id="@+id/caseRayonRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:text="@string/activer_rayon_recherche"
+            android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/champsRayonRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/aide_centre_recherche"
+                android:textColor="@color/texte_principal"
+                android:textSize="16sp" />
+            <TextView
+        style="@style/LibelleSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/champLatitudeRecherche"
+                android:text="@string/latitude_centre" />
+            <EditText
+                android:id="@+id/champLatitudeRecherche"
+                android:digits="0123456789.,-"
+                android:maxLength="20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal|numberSigned"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:textSize="16sp" />
+            <TextView
+        style="@style/LibelleSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/champLongitudeRecherche"
+                android:text="@string/longitude_centre" />
+            <EditText
+                android:id="@+id/champLongitudeRecherche"
+                android:digits="0123456789.,-"
+                android:maxLength="20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal|numberSigned"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:textSize="16sp" />
+            <TextView
+        style="@style/LibelleSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/champRayonRecherche"
+                android:text="@string/rayon_recherche" />
+            <EditText
+                android:id="@+id/champRayonRecherche"
+                android:digits="0123456789.,"
+                android:maxLength="12"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:textSize="16sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/messageFiltres"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/boutonAppliquerFiltres"
+            style="@style/BoutonPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/appliquer_filtres" />
+        <Button
+            android:id="@+id/boutonEffacerFiltres"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/effacer_filtres"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/boutonAnnulerFiltres"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/annuler"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

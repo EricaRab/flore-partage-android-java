@@ -1,0 +1,68 @@
+{
+  "usage": {
+    "key": "2928997",
+    "name": "Solanum L.",
+    "canonicalName": "Solanum",
+    "authorship": "L.",
+    "rank": "GENUS",
+    "code": "BOTANICAL",
+    "status": "ACCEPTED",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Solanum</i> L."
+  },
+  "classification": [
+    {
+      "key": "6",
+      "name": "Plantae",
+      "rank": "KINGDOM"
+    },
+    {
+      "key": "7707728",
+      "name": "Tracheophyta",
+      "rank": "PHYLUM"
+    },
+    {
+      "key": "220",
+      "name": "Magnoliopsida",
+      "rank": "CLASS"
+    },
+    {
+      "key": "1176",
+      "name": "Solanales",
+      "rank": "ORDER"
+    },
+    {
+      "key": "7717",
+      "name": "Solanaceae",
+      "rank": "FAMILY"
+    },
+    {
+      "key": "2928997",
+      "name": "Solanum",
+      "rank": "GENUS"
+    }
+  ],
+  "diagnostics": {
+    "matchType": "HIGHERRANK",
+    "confidence": 100,
+    "timeTaken": 1,
+    "timings": {
+      "nameNRank": 0,
+      "sciNameMatch": 1,
+      "nameParse": 0,
+      "luceneMatch": 1
+    }
+  },
+  "additionalStatus": [
+    {
+      "clbDatasetKey": "53131",
+      "datasetAlias": "IUCN",
+      "datasetKey": "19491596-35ae-4a91-9a98-85cf505f1bd3",
+      "status": "NOT_EVALUATED",
+      "statusCode": "NE"
+    }
+  ],
+  "synonym": false,
+  "left": 2648537,
+  "right": 2650554
+}

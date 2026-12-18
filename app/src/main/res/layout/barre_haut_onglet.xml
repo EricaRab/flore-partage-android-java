@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/barre_haut"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="3dp">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pixel_pousse" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="@string/nom_application"
+            android:textAllCaps="true"
+            android:textColor="@color/marron"
+            android:textSize="11sp"
+            app:fontFamily="@font/press_start_2p" />
+
+        <ImageView
+            android:id="@+id/barreCloche"
+            style="@style/IconeBarre"
+            android:contentDescription="@string/notifications"
+            android:src="@drawable/ic_pixel_cloche" />
+        <ImageView
+            android:id="@+id/barreCompte"
+            style="@style/IconeBarre"
+            android:contentDescription="@string/compte"
+            android:src="@drawable/ic_pixel_personne" />
+</LinearLayout>

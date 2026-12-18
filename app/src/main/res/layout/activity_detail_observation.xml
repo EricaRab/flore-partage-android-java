@@ -1,0 +1,1176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ecranDetail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/foret_50"
+    android:orientation="vertical">
+
+    <!-- Barre supérieure discrète : retour, titre, options. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageButton
+            android:id="@+id/boutonRetourDetail"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/moderne_cercle_blanc"
+            android:contentDescription="@string/retour"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_moderne_retour" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/press_start_2p"
+            android:text="@string/titre_detail_observation"
+            android:textColor="@color/marron"
+            android:textSize="13sp" />
+
+        <ImageButton
+            android:id="@+id/boutonOptionsDetail"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@drawable/moderne_cercle_blanc"
+            android:contentDescription="@string/options_observation"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_moderne_options"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/messageDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingStart="24dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="10dp"
+        android:text="@string/chargement_observations"
+        android:textColor="@color/ardoise_500"
+        android:textSize="13sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/informationsObservation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Photo et colonne des informations clés. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:id="@+id/detailPhoto"
+                        android:layout_width="0dp"
+                        android:layout_height="260dp"
+                        android:layout_weight="56"
+                        android:background="@drawable/moderne_fond_photo"
+                        android:clipToOutline="true"
+                        android:contentDescription="@string/photo_observation"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="260dp"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="44"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/LibelleInfoModerne"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/date_courte_label" />
+
+                            <TextView
+                                android:id="@+id/detailDateObservation"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/foret_700"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="@color/foret_100" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/LibelleInfoModerne"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/lieu_court_label" />
+
+                            <TextView
+                                android:id="@+id/detailLieu"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/foret_700"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="@color/foret_100" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/LibelleInfoModerne"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/gps_court_label" />
+
+                            <TextView
+                                android:id="@+id/detailCoordonnees"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/foret_700"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="@color/foret_100" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/LibelleInfoModerne"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/precision_courte_label" />
+
+                            <TextView
+                                android:id="@+id/detailPrecision"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/foret_700"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Feuille blanche arrondie. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/moderne_feuille"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="30dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="top"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/detailNomPlante"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:maxLines="2"
+                                android:textColor="@color/ardoise_900"
+                                android:textSize="16sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/detailAuteur"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/moderne_pilule_rose"
+                                    android:ellipsize="end"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:maxLines="1"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="4dp"
+                                    android:textColor="@color/rouge"
+                                    android:textSize="11sp"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/detailGroupe"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/moderne_pilule_info"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/silkscreen_bold"
+                                    android:maxLines="1"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="4dp"
+                                    android:textColor="@color/foret_700"
+                                    android:textSize="10sp"
+                                    android:visibility="gone" />
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="1dp"
+                                    android:layout_weight="1" />
+
+                                <Button
+                                    android:id="@+id/boutonSuivreAuteur"
+                                    style="@style/BoutonModernePilule"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:minHeight="30dp"
+                                    android:text="@string/suivre"
+                                    android:textColor="@color/foret_700"
+                                    android:textSize="10sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/detailEnregistreeLe"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:textColor="@color/ardoise_400"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/boutonBotanique"
+                            style="@style/BoutonModernePilule"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:drawableStart="@drawable/ic_moderne_livre"
+                            android:drawablePadding="4dp"
+                            android:drawableTint="@color/foret_600"
+                            android:minHeight="34dp"
+                            android:paddingStart="10dp"
+                            android:paddingTop="6dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="6dp"
+                            android:text="@string/infos_botaniques"
+                            android:textColor="@color/foret_700"
+                            android:textSize="10sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/boutonPublierBrouillon"
+                        style="@style/BoutonPrincipal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/publier"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/messagePublierBrouillon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="13sp" />
+
+                    <!-- Localisation et accès. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/moderne_carte_info"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="11dp">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:background="@drawable/moderne_icone_carte"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_moderne_lieu" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/LibelleInfoModerne"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/indications_acces" />
+
+                            <TextView
+                                android:id="@+id/detailAcces"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/ardoise_700"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Description. -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="19dp"
+                        android:fontFamily="@font/silkscreen_bold"
+                        android:text="@string/description_observation"
+                        android:textColor="@color/ardoise_900"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/detailDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="3dp"
+                        android:maxLines="4"
+                        android:textColor="@color/ardoise_600"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/boutonVoirDescription"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/silkscreen_bold"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="@string/voir_plus"
+                        android:textColor="@color/foret_600"
+                        android:textSize="10sp"
+                        android:visibility="gone" />
+
+                    <!-- Informations botaniques. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/moderne_carte_verte"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/moderne_icone_carte"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:padding="5dp"
+                                android:src="@drawable/ic_moderne_plante" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/espece_associee"
+                                android:textColor="@color/foret_700"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/detailEspece"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:lineSpacingExtra="2dp"
+                            android:textColor="@color/ardoise_600"
+                            android:textSize="11sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- Audio local (avant publication). -->
+                    <LinearLayout
+                        android:id="@+id/sectionAudioLocale"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/moderne_fond_audio"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/moderne_icone_carte"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:padding="5dp"
+                                android:src="@drawable/ic_moderne_audio" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/commentaire_audio"
+                                android:textColor="@color/foret_700"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="9dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/boutonEnregistrerAudio"
+                                style="@style/BoutonModerneTonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1.15"
+                                android:background="@drawable/moderne_pilule_blanche"
+                                android:minHeight="38dp"
+                                android:paddingStart="8dp"
+                                android:paddingTop="7dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="7dp"
+                                android:text="@string/ajouter_audio"
+                                android:textSize="10sp" />
+
+                            <Button
+                                android:id="@+id/boutonEcouterAudioLocal"
+                                style="@style/BoutonModerneTonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/moderne_pilule_blanche"
+                                android:minHeight="38dp"
+                                android:paddingStart="8dp"
+                                android:paddingTop="7dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="7dp"
+                                android:text="@string/ecouter_audio"
+                                android:textSize="10sp"
+                                android:visibility="gone" />
+
+                            <Button
+                                android:id="@+id/boutonSupprimerAudio"
+                                style="@style/BoutonModerneTonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/moderne_pilule_blanche"
+                                android:minHeight="38dp"
+                                android:paddingStart="8dp"
+                                android:paddingTop="7dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="7dp"
+                                android:text="@string/supprimer_audio"
+                                android:textSize="10sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/messageAudioLocal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/ardoise_500"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- Audio public. -->
+                    <LinearLayout
+                        android:id="@+id/sectionAudioPublique"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/moderne_fond_audio"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/moderne_icone_carte"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:padding="5dp"
+                                android:src="@drawable/ic_moderne_audio" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/commentaire_audio"
+                                android:textColor="@color/foret_700"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/boutonEcouterAudioPublic"
+                            style="@style/BoutonModerneTonal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="9dp"
+                            android:background="@drawable/moderne_pilule_blanche"
+                            android:drawableStart="@drawable/ic_moderne_audio"
+                            android:drawablePadding="5dp"
+                            android:drawableTint="@color/foret_600"
+                            android:minHeight="40dp"
+                            android:text="@string/ecouter_audio"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/messageAudioPublic"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/ardoise_500"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- Explorer aussi. -->
+                    <LinearLayout
+                        android:id="@+id/sectionExplorer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/explorer_aussi"
+                                android:textColor="@color/ardoise_900"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/suggestions"
+                                android:textColor="@color/ardoise_400"
+                                android:textSize="9sp" />
+                        </LinearLayout>
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="9dp"
+                            android:clipToPadding="false"
+                            android:scrollbars="none">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:id="@+id/boutonAuteurPublic"
+                                    android:layout_width="112dp"
+                                    android:layout_height="92dp"
+                                    android:background="@drawable/moderne_carte_explorer"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:foreground="?attr/selectableItemBackground"
+                                    android:orientation="vertical"
+                                    android:padding="10dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="26dp"
+                                        android:layout_height="26dp"
+                                        android:background="@drawable/moderne_icone_carte"
+                                        android:contentDescription="@null"
+                                        android:importantForAccessibility="no"
+                                        android:padding="5dp"
+                                        android:src="@drawable/ic_moderne_personne" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/silkscreen_bold"
+                                        android:maxLines="2"
+                                        android:text="@string/voir_auteur_public"
+                                        android:textColor="@color/ardoise_700"
+                                        android:textSize="9sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/boutonAutourPublic"
+                                    android:layout_width="112dp"
+                                    android:layout_height="92dp"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/moderne_carte_explorer"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:foreground="?attr/selectableItemBackground"
+                                    android:orientation="vertical"
+                                    android:padding="10dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="26dp"
+                                        android:layout_height="26dp"
+                                        android:background="@drawable/moderne_icone_carte"
+                                        android:contentDescription="@null"
+                                        android:importantForAccessibility="no"
+                                        android:padding="5dp"
+                                        android:src="@drawable/ic_moderne_lieu" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/silkscreen_bold"
+                                        android:maxLines="2"
+                                        android:text="@string/voir_autour_public"
+                                        android:textColor="@color/ardoise_700"
+                                        android:textSize="9sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/boutonSimilaires"
+                                    android:layout_width="112dp"
+                                    android:layout_height="92dp"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/moderne_carte_explorer"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:foreground="?attr/selectableItemBackground"
+                                    android:orientation="vertical"
+                                    android:padding="10dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="26dp"
+                                        android:layout_height="26dp"
+                                        android:background="@drawable/moderne_icone_carte"
+                                        android:contentDescription="@null"
+                                        android:importantForAccessibility="no"
+                                        android:padding="5dp"
+                                        android:src="@drawable/ic_moderne_photo" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/silkscreen_bold"
+                                        android:maxLines="2"
+                                        android:text="@string/similaires"
+                                        android:textColor="@color/ardoise_700"
+                                        android:textSize="9sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/boutonMemeEspece"
+                                    android:layout_width="112dp"
+                                    android:layout_height="92dp"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/moderne_carte_explorer"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:foreground="?attr/selectableItemBackground"
+                                    android:orientation="vertical"
+                                    android:padding="10dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="26dp"
+                                        android:layout_height="26dp"
+                                        android:background="@drawable/moderne_icone_carte"
+                                        android:contentDescription="@null"
+                                        android:importantForAccessibility="no"
+                                        android:padding="5dp"
+                                        android:src="@drawable/ic_moderne_plante" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/silkscreen_bold"
+                                        android:maxLines="2"
+                                        android:text="@string/meme_espece"
+                                        android:textColor="@color/ardoise_700"
+                                        android:textSize="9sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/boutonMemeGenre"
+                                    android:layout_width="112dp"
+                                    android:layout_height="92dp"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/moderne_carte_explorer"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:foreground="?attr/selectableItemBackground"
+                                    android:orientation="vertical"
+                                    android:padding="10dp"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="26dp"
+                                        android:layout_height="26dp"
+                                        android:background="@drawable/moderne_icone_carte"
+                                        android:contentDescription="@null"
+                                        android:importantForAccessibility="no"
+                                        android:padding="5dp"
+                                        android:src="@drawable/ic_moderne_plante" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:ellipsize="end"
+                                        android:fontFamily="@font/silkscreen_bold"
+                                        android:maxLines="2"
+                                        android:text="@string/meme_genre"
+                                        android:textColor="@color/ardoise_700"
+                                        android:textSize="9sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </HorizontalScrollView>
+                    </LinearLayout>
+
+                    <!-- Commentaires. -->
+                    <LinearLayout
+                        android:id="@+id/sectionInteractions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="22dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginBottom="14dp"
+                            android:background="@color/bordure_douce" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/silkscreen_bold"
+                                android:text="@string/commentaires"
+                                android:textColor="@color/ardoise_900"
+                                android:textSize="13sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:id="@+id/detailLikes"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/likes_chargement"
+                                android:textColor="@color/ardoise_400"
+                                android:textSize="10sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/messageInteraction"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/ardoise_500"
+                            android:textSize="11sp"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:id="@+id/listeCommentaires"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:id="@+id/messageCommentaires"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/ardoise_500"
+                            android:textSize="11sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/commentaireConnexionRequise"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/moderne_carte_verte"
+                            android:padding="11dp"
+                            android:text="@string/commentaire_connexion_requise"
+                            android:textColor="@color/foret_700"
+                            android:textSize="11sp"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/moderne_champ_commentaire"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="4dp">
+
+                            <EditText
+                                android:id="@+id/champCommentaire"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:gravity="center_vertical"
+                                android:hint="@string/commentaire_indication_ellipse"
+                                android:importantForAutofill="no"
+                                android:inputType="textCapSentences|textMultiLine"
+                                android:maxLength="500"
+                                android:maxLines="3"
+                                android:minHeight="40dp"
+                                android:paddingTop="7dp"
+                                android:paddingEnd="6dp"
+                                android:paddingBottom="7dp"
+                                android:textColor="@color/ardoise_900"
+                                android:textColorHint="@color/ardoise_400"
+                                android:textSize="12sp" />
+
+                            <ImageButton
+                                android:id="@+id/boutonEnvoyerCommentaire"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/moderne_cercle_envoyer"
+                                android:contentDescription="@string/envoyer_commentaire"
+                                android:foreground="?attr/selectableItemBackgroundBorderless"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_moderne_envoyer" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Publication locale. -->
+                    <LinearLayout
+                        android:id="@+id/actionsPublication"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/moderne_carte_verte"
+                        android:orientation="vertical"
+                        android:padding="14dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/silkscreen_bold"
+                            android:text="@string/titre_publication"
+                            android:textColor="@color/foret_700"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/informationPublication"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:lineSpacingExtra="2dp"
+                            android:text="@string/information_publication"
+                            android:textColor="@color/ardoise_600"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/boutonGroupePublication"
+                            style="@style/BoutonModerneTonal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/moderne_pilule_blanche"
+                            android:drawableEnd="@drawable/ic_moderne_chevron"
+                            android:drawableTint="@color/foret_600"
+                            android:text="@string/destination_publique" />
+
+                        <Button
+                            android:id="@+id/boutonPublier"
+                            style="@style/BoutonModernePrincipal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/publier" />
+
+                        <TextView
+                            android:id="@+id/messagePublication"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:textColor="@color/ardoise_500"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/boutonVoirPublication"
+                            style="@style/BoutonModerneTonal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/moderne_pilule_blanche"
+                            android:text="@string/voir_publication"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/messageItineraire"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/ardoise_500"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/messageSuppression"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="22dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/ardoise_500"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/boutonSupprimerObservation"
+                        style="@style/BoutonModerneDanger"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/supprimer_observation"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barre d'action fixe du détail public. -->
+    <LinearLayout
+        android:id="@+id/barreActionsDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/moderne_bottom_bar"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/boutonAimer"
+            style="@style/BoutonModerneLike"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:contentDescription="@string/aimer"
+            android:drawableStart="@drawable/ic_moderne_coeur"
+            android:drawablePadding="6dp"
+            android:text="0" />
+
+        <Button
+            android:id="@+id/boutonItineraire"
+            style="@style/BoutonModernePrincipal"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:drawableStart="@drawable/ic_moderne_carte"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/blanc"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/itineraire"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Boutons techniques conservés pour les flux existants, sans encombrer l'écran. -->
+    <Button
+        android:id="@+id/boutonGoogleMaps"
+        style="@style/BoutonModerneTonal"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/boutonSignaler"
+        style="@style/BoutonModerneTonal"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/boutonRechargerPublic"
+        style="@style/BoutonModerneTexte"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:text="@string/actualiser"
+        android:visibility="gone" />
+</LinearLayout>

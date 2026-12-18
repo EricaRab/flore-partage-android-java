@@ -1,0 +1,39 @@
+{
+  "usage": {
+    "key": "6",
+    "name": "Plantae",
+    "canonicalName": "Plantae",
+    "rank": "KINGDOM",
+    "code": "BOTANICAL",
+    "status": "ACCEPTED",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Plantae</i>"
+  },
+  "classification": [
+    {
+      "key": "6",
+      "name": "Plantae",
+      "rank": "KINGDOM"
+    }
+  ],
+  "diagnostics": {
+    "matchType": "HIGHERRANK",
+    "confidence": 99,
+    "timeTaken": 0,
+    "timings": {
+      "sciNameMatch": 0
+    }
+  },
+  "additionalStatus": [
+    {
+      "clbDatasetKey": "53131",
+      "datasetAlias": "IUCN",
+      "datasetKey": "19491596-35ae-4a91-9a98-85cf505f1bd3",
+      "status": "NOT_EVALUATED",
+      "statusCode": "NE"
+    }
+  ],
+  "synonym": false,
+  "left": 2076946,
+  "right": 2674366
+}

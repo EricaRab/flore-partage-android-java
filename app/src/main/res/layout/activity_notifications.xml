@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/barre_haut"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="3dp">
+
+        <Button
+            android:id="@+id/boutonRetourNotifications"
+            style="@style/BoutonRetour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/retour" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pixel_pousse" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/notifications"
+            android:textColor="@color/texte_principal"
+            android:textSize="14sp"
+            app:fontFamily="@font/press_start_2p" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/LibelleSection"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/publications_suivies" />
+
+            <ImageButton
+                android:id="@+id/boutonActualiserNotifications"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/moderne_cercle_blanc"
+                android:contentDescription="@string/actualiser"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_moderne_actualiser" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/messageNotificationsAbonnements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/texte_secondaire"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/listeNotificationsAbonnements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/interrupteurNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/activer_notifications"
+            android:textColor="@color/texte_principal"
+            android:textSize="18sp" />
+        <TextView
+            style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/lieu_suivi_notifications" />
+        <EditText
+            android:id="@+id/champLieuNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/exemple_lieu_suivi"
+            android:importantForAutofill="no"
+            android:inputType="textCapWords"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <TextView
+            style="@style/LibelleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/plante_suivie_notifications" />
+        <EditText
+            android:id="@+id/champPlanteNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/exemple_plante_suivie"
+            android:importantForAutofill="no"
+            android:inputType="textCapWords"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/boutonEnregistrerLieuNotifications"
+            style="@style/BoutonPrincipal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/enregistrer_suivis_notifications" />
+        <Button
+            android:id="@+id/boutonVerifierNotifications"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/verifier_notifications"
+            android:textAllCaps="false" />
+        <TextView
+            android:id="@+id/etatNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/derniereVerificationNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/texte_principal"
+            android:textSize="16sp" />
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

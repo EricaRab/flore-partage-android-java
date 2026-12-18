@@ -1,0 +1,19 @@
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+captures/
+
+# Documentation générée (reconstruire avec ./gradlew javadoc)
+docs/javadoc/
+
+# Secrets et configuration locale (ne pas versionner)
+app/google-services.json
+serveur/*service-account*.json
+serveur/*firebase*.json
+serveur/plantnet.local.properties
+serveur/donnees/
+*.jks
+*.keystore
+.env
